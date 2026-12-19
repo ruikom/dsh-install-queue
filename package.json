@@ -1,0 +1,55 @@
+{
+  "name": "dsh-install-queue",
+  "version": "0.1.0",
+  "description": "在 DSH 中按顺序后台静默安装多个插件：右侧边栏 / 插件页停靠队列，支持进度日志、取消、失败重试与清除已结束任务。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruikom/dsh-install-queue.git"
+  },
+  "homepage": "https://github.com/ruikom/dsh-install-queue#readme",
+  "bugs": {
+    "url": "https://github.com/ruikom/dsh-install-queue/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node test/queue.test.mjs && node test/client-smoke.mjs && node test/client-clear.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin-manager",
+    "install-queue",
+    "batch-install"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    },
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    }
+  }
+}

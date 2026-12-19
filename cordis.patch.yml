@@ -1,0 +1,9 @@
+# dsh-install-queue bundle patch.
+#
+# One `insert` row mounts the Host half (queue worker + HTTP API).
+# The row's `name` is the package name, which is how the loader resolves
+# the package from the profile's node_modules.
+- insert:
+    - id: install-queue
+      name: 'dsh-install-queue'
+      config: {}
